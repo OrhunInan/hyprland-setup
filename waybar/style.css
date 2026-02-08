@@ -1,0 +1,111 @@
+/* 1. Global Reset - NO ANIMATIONS */
+* {
+    border: none;
+    border-radius: 0;
+    /* Symbols first, then Emoji, then Text */
+    font-family: "Font Awesome 6 Free", "Symbols Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 14px;
+}
+/* 2. The Bar Window itself */
+window#waybar {
+    background: #1e1e2e; /* Essential for the floating look */
+}
+
+/* 3. The Actual Visible Container */
+/* This targets the box holding your modules */
+window#waybar > box {
+    background-color: #1e1e2e; /* Dark background */
+
+}
+
+/* 4. Module Styling (Optional: Add breathing room) */
+#workspaces,
+#clock,
+#pulseaudio,
+#network,
+#tray {
+    padding: 0 10px;
+    background: transparent;
+    color: #ffffff;
+}
+
+/* 5. Workspace Buttons */
+#workspaces button {
+    padding: 0 5px;
+    color: #aaaaaa;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    border-bottom: 2px solid #bbbbbb; /* Simple indicator for active workspace */
+}
+
+#workspaces button:hover {
+    background: #313244; /* Simple hover highlight */
+}
+
+/* 6. Tray Icons */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+#custom-power {
+    color: #ff5555; /* Red */
+    padding-right: 15px; /* Extra space on the far right */
+}
+
+#custom-reboot {
+    color: #f1fa8c; /* Yellow */
+}
+
+#custom-logout {
+    color: #8be9fd; /* Cyan */
+}
+#battery {
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #ffffff;
+}
+
+#battery.charging, #battery.plugged {
+    color: #50fa7b; /* Green */
+}
+
+#battery.warning {
+    color: #ffb86c; /* Orange */
+}
+
+#battery.critical {
+    color: #ff5555; /* Red */
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: #000000;
+        background-color: #ff5555;
+    }
+}
+
+/* Add padding to all three so they are clickable */
+#custom-power, #custom-reboot, #custom-logout {
+    padding-left: 10px;
+    padding-right: 5px;
+}
+
+#pulseaudio {
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #f8f8f2; /* Default White */
+}
+
+#pulseaudio.muted {
+    color: #6272a4; /* Greyed out when muted */
+}

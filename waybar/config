@@ -1,0 +1,65 @@
+{
+    "layer": "top",
+    "position": "top",
+    
+    "height": 30, 
+    "spacing": 0, 
+
+    "modules-left": ["custom/logout", "custom/reboot", "custom/power", "hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray","pulseaudio" , "battery"],
+    "hyprland/workspaces": {
+        "format": "{name}"
+    },
+    "clock": {
+        "format": "{:%H:%M  %d-%m-%Y}"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+    "custom/logout": {
+        "format": "󰗽",
+        "on-click": "hyprctl dispatch exit",
+        "tooltip": false
+    },
+    "custom/reboot": {
+        "format": "󰑓",
+        "on-click": "systemctl reboot",
+        "tooltip": false
+    },
+    "custom/power": {
+        "format": "",
+        "on-click": "systemctl poweroff",
+        "tooltip": false
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "scroll-step": 5,
+        "on-click": "pamixer -t",
+        "on-click-right": "pavucontrol",
+        "tooltip": false
+    },
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    }
+}
